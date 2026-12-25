@@ -77,6 +77,17 @@ function initTop(): () => void {
   return () => ac.abort();
 }
 
+/** The service icons settle into place as their card comes into view. */
+function initCards(): () => void {
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.setAttribute('data-seen', '');
+    seen.unobserve(e.target);
+  }), { threshold: 0.5 });
+  document.querySelectorAll('[data-card]').forEach((card) => seen.observe(card));
+  return () => seen.disconnect();
+}
+
 let cleanups: Array<() => void> = [];
 let started = false;
 const clean = () => { cleanups.forEach((fn) => fn()); cleanups = []; };
@@ -86,7 +97,7 @@ export function initApp(): void {
   started = true;
   document.addEventListener('astro:page-load', () => {
     clean();
-    cleanups = [initNav(), initHeader(), initLean(), initMenuMotion(), initTop(), initBuilder(), initContactForm()];
+    cleanups = [initNav(), initHeader(), initLean(), initMenuMotion(), initTop(), initBuilder(), initCards(), initContactForm()];
   });
   document.addEventListener('astro:before-swap', clean);
 }
