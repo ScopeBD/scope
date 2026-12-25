@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap row">
+    <a class="brand" href="/" aria-label="SCOPE home"><Logo /></a>
+    <nav aria-label="Footer">
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="mail" href="mailto:support@scopebd.tech">support@scopebd.tech</a>
+    <p class="dim"><span>Bangladesh, </span>© {year} SCOPE</p>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; z-index: 2; padding-block: 28px; background: var(--ground); font-size: 0.9375rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+  .brand { width: 88px; }
+  nav { display: flex; gap: 24px; }
+  nav a, .mail { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  nav a:hover, .mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+  p { font-size: 0.875rem; }
+  /* Kept to two short rows on phones, so the closing words above it stay in view */
+  @media (max-width: 759px) {
+    .footer { padding-block: 12px 14px; font-size: 1.0625rem; }
+    .row { gap: 0 18px; }
+    .brand, p span { display: none; }
+    nav { gap: 20px; }
+    .mail { order: 3; width: 100%; }
+  }
+  @media (max-width: 379px) { p { display: none; } }
+  @media (min-width: 760px) { .row { padding-right: max(var(--gutter), 104px); } .mail { margin-left: auto; } }
+</style>

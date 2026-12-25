@@ -1,2 +1,4 @@
-# agent/tooling state — not part of the website
+node_modules/
+dist/
+.astro/
 .commandcode/

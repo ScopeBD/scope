@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Rail from '../components/Rail.astro';
+import Closing from '../components/Closing.astro';
+
+const sections = [
+  {
+    id: 'web',
+    extraAnchor: undefined,
+    name: 'Websites',
+    items: [
+      'Sites that present your business',
+      'Sites you can update yourself',
+      'Online stores and product pages',
+      'New designs for old websites',
+    ],
+    useWhen: 'For when people need to find you, understand you and get in touch.',
+  },
+  {
+    id: 'automation',
+    extraAnchor: 'ai',
+    name: 'Automation',
+    items: [
+      'Chatbots that answer customers',
+      'Enquiry forms that sort the leads',
+      'Tasks that run on their own',
+      'AI inside the tools you use',
+    ],
+    useWhen: 'For when your team keeps repeating the same task or the same answer.',
+  },
+  {
+    id: 'apps',
+    extraAnchor: undefined,
+    name: 'Apps',
+    items: [
+      'Android apps',
+      'One app for Android and iPhone',
+      'Prototypes to try before you build',
+    ],
+    useWhen: 'For when your customers need you while they are out and about.',
+  },
+  {
+    id: 'systems',
+    extraAnchor: undefined,
+    name: 'Systems',
+    items: [
+      'Software made for how you work',
+      'Private tools for your staff',
+      'Orders, stock and records in one place',
+      'Care and updates after launch',
+    ],
+    useWhen: 'For when spreadsheets and workarounds have stopped coping.',
+  },
+  {
+    id: 'security',
+    extraAnchor: undefined,
+    name: 'Security',
+    items: [
+      'Websites and apps tested by hand',
+      'Logins and payments checked',
+      'Server and hosting setup reviewed',
+      'A clear report, worst problems first',
+    ],
+    useWhen: 'For when you hold customer data or take payments, and want the gaps found first.',
+  },
+];
+
+/** The three sizes of a penetration test. */
+const tests = [
+  { name: 'Essential', body: 'One web application. We cover the OWASP Top 10, logins and access control, then send a full report with the steps to fix each problem.' },
+  { name: 'Advanced', body: 'Adds your API, payment flow and every user role. We also chain weaknesses together and look for signs that someone already got in.' },
+  { name: 'Adversary', body: 'Several applications and the servers under them. We simulate a full attack, show the path we took and fix it with you in a workshop.' },
+];
+---
+
+<Base
+  title="Services | SCOPE"
+  description="Websites, automation, apps, internal systems and security testing. We start from the problem, then choose the technology."
+  canonicalPath="/services.html"
+>
+  <Stage story={['stock', 'store', 'chat', 'route', 'figures', 'padlock', 'calm']} />
+
+  <section class="opening wrap" data-opening data-window>
+    <div class="opening-copy">
+      <h1 data-rise>Build what the work needs.</h1>
+      <p data-follow>Tell us the problem and we pick the right way to solve it. These are the five things we do.</p>
+    </div>
+  </section>
+
+  <div data-window>
+    {sections.map((s) => (
+      <section class="chapter" id={s.id} aria-labelledby={`${s.id}-title`} data-chapter>
+        {s.extraAnchor && <span id={s.extraAnchor} />}
+        <div class="wrap pane">
+          <div class="copy">
+            <h2 id={`${s.id}-title`} data-rise>{s.name}</h2>
+            <p class="lead" data-follow>{s.useWhen}</p>
+            <ul>{s.items.map((item) => <li data-follow>{item}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="solid tests" aria-labelledby="tests-title">
+    <div class="wrap">
+      <h2 id="tests-title">Three sizes of security test</h2>
+      <ul>
+        {tests.map((t, n) => (
+          <li>
+            <span class="size" aria-hidden="true">{[0, 1, 2].map((k) => <i class:list={[k <= n && 'on']} />)}</span>
+            <h3>{t.name}</h3>
+            <p>{t.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Rail label="Services" stops={sections.map(({ id, name }) => ({ id, name }))} />
+  <Closing title="Not sure which one you need?" body="Tell us what is getting in the way. We will work out the rest together." />
+</Base>
+
+<style>
+  .tests { padding-block: clamp(64px, 7vw, 104px); }
+  .tests ul { list-style: none; margin: clamp(28px, 3.4vw, 52px) 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tests li { padding: 28px 26px 30px; border-radius: 14px; background: #1d1f22; box-shadow: inset 0 1px 0 #34363b, 0 7px 0 #08090a; }
+  .size { display: flex; gap: 5px; margin-bottom: 26px; }
+  .size i { width: 18px; height: 18px; border-radius: 3px; background: #33363b; }
+  .size .on { background: #dcdad4; }
+  h3 { font-size: 1.5rem; }
+  .tests p { margin-top: 8px; }
+  @media (max-width: 899px) {
+    .tests ul { grid-template-columns: 1fr; gap: 14px; }
+    .tests li { position: relative; padding: 20px; box-shadow: inset 0 1px 0 #34363b, 0 5px 0 #08090a; }
+    .size { position: absolute; right: 20px; top: 26px; margin: 0; }
+    .tests p { margin-top: 6px; line-height: 1.45; }
+  }
+</style>

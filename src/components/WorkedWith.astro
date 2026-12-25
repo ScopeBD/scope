@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+
+/** Placeholders are for local work only and never reach the public site. */
+const clients = (await getCollection('clients'))
+  .filter((c) => import.meta.env.DEV || !c.data.placeholder)
+  .map((c) => c.data)
+  .sort((a, b) => a.order - b.order);
+
+// Each row holds the list often enough to outrun an ultrawide screen, twice for the loop.
+const fill = <T,>(list: T[]) => Array.from({ length: Math.ceil(14 / list.length) }, () => list).flat();
+const half = Math.ceil(clients.length / 2);
+const rows = !clients.length ? [] : clients.length < 6 ? [fill(clients)] : [clients, [...clients.slice(half), ...clients.slice(0, half)]].map(fill);
+---
+
+{rows.length > 0 && (
+  <section class="worked" aria-labelledby="worked-title" data-worked>
+    <div class="wrap"><h2 id="worked-title">Worked with</h2></div>
+    <ul class="sr-only">{clients.map((c) => <li>{c.name}</li>)}</ul>
+    <div class="shelf" aria-hidden="true">
+      {rows.map((row, n) => (
+        <div class:list={['row', n === 1 && 'back']} data-row>
+          {[...row, ...row].map((c) => (
+            <div class="tile"><img src={c.logo} alt="" width="238" height="98" loading="lazy" decoding="async" /></div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .worked { padding-top: clamp(64px, 7vw, 104px); overflow: hidden; }
+  .shelf {
+    display: grid; gap: 18px; margin-top: clamp(28px, 3.4vw, 52px); padding-block: 14px 20px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .row { display: flex; width: max-content; animation: slide 64s linear infinite; will-change: transform; }
+  .back { animation-direction: reverse; animation-duration: 78s; }
+  /* Each logo sits on one of our blocks */
+  .tile {
+    position: relative; flex: none; display: grid; place-items: center;
+    width: clamp(230px, 22vw, 340px); height: clamp(124px, 11vw, 168px); margin-right: 18px;
+    border-radius: var(--radius); background: #202226;
+    box-shadow: inset 0 1px 0 #34363b, 0 7px 0 #08090a;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s, box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tile img { width: 70%; height: 58%; object-fit: contain; opacity: 0.88; transition: filter 0.35s, opacity 0.35s; }
+  @media (hover: hover) {
+    .tile:hover { transform: translateY(-8px); background: #efede8; box-shadow: inset 0 1px 0 #fff, 0 15px 0 #08090a; }
+    .tile:hover img { filter: brightness(0); opacity: 1; }
+  }
+  @keyframes slide { to { transform: translate3d(-50%, 0, 0); } }
+  @media (max-width: 759px) { .shelf { gap: 14px; mask-image: none; } .tile { margin-right: 14px; box-shadow: inset 0 1px 0 #34363b, 0 5px 0 #08090a; } }
+  @media (prefers-reduced-motion: reduce) { .back { transform: translateX(-12%); } }
+</style>

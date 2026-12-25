@@ -1,0 +1,61 @@
+---
+interface Props {
+  /** Formation names in the order the page tells them. */
+  story: string[];
+  /** scroll: chapters drive it. load: plays through once. form: the contact form drives it. */
+  mode?: 'scroll' | 'load' | 'form';
+}
+const { story, mode = 'scroll' } = Astro.props;
+---
+
+<span data-story={story.join(',')} data-mode={mode} hidden></span>
+{mode === 'form' ? (
+  <div class="stage inline" data-stage aria-hidden="true"><canvas></canvas></div>
+) : (
+  <div class="stage" data-stage aria-hidden="true" transition:persist="stage"><canvas></canvas><span class="hint" data-hint>Drag to turn</span></div>
+)}
+<style is:global>
+  .stage { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none; }
+  .stage canvas { display: block; width: 100%; height: 100%; }
+  .stage.inline { position: relative; inset: auto; height: min(46vh, 440px); z-index: 0; }
+
+  .hint { position: absolute; left: var(--gutter); bottom: 6px; font-size: 0.875rem; color: var(--dim); opacity: 0; transition: opacity 0.4s; }
+  .hint[data-on] { opacity: 1; }
+  @media (min-aspect-ratio: 95/100) { .hint { display: none; } }
+
+  /* Labels pinned to parts of a shape */
+  .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.2s; }
+  .pin[data-on] { opacity: 1; transition: opacity 0.4s calc(var(--n) * 110ms); }
+  .pin::before { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--ground); }
+  .pin::after { content: ''; position: absolute; left: -1px; bottom: 5px; width: 2px; height: 22px; background: #fff; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.45s calc(var(--n) * 110ms) cubic-bezier(0.22, 1, 0.36, 1); }
+  .pin[data-side='down']::after { bottom: auto; top: 5px; transform-origin: 50% 0; }
+  .pin[data-side='right']::after { left: 5px; bottom: -1px; width: 22px; height: 2px; transform: scaleX(0); transform-origin: 0 50%; }
+  .pin[data-on]::after { transform: none; }
+  .pin b {
+    position: absolute; z-index: 1; bottom: 27px; left: 0; transform: translateX(calc(-50% + var(--slide, 0px)));
+    padding: 7px 13px; border-radius: 8px; white-space: nowrap;
+    background: var(--ground); color: #fff; box-shadow: 0 0 0 1px #74777c;
+    font-size: 1rem; font-weight: 500; line-height: 1.3;
+  }
+  .pin[data-side='down'] b { bottom: auto; top: 27px; }
+  .pin[data-side='right'] b { bottom: auto; top: 0; left: 27px; transform: translate(var(--slide, 0px), -50%); }
+  @media (max-width: 759px) {
+    .pin::after { height: 12px; }
+    .pin[data-side='right']::after { width: 12px; }
+    .pin b { bottom: 17px; padding: 4px 9px; font-size: 0.875rem; }
+    .pin[data-side='down'] b { top: 17px; }
+    .pin[data-side='right'] b { left: 17px; }
+  }
+
+  /* Upright screens: the scene is a solid band on top. Words slide away beneath it, never across it. */
+  @media (max-aspect-ratio: 95/100) {
+    .stage:not(.inline) { inset: 0 0 auto; height: var(--band); z-index: 1; background: var(--ground); }
+    .stage:not(.inline)::after {
+      content: ''; position: absolute; inset: 100% 0 auto; height: 20px;
+      background: linear-gradient(var(--ground), transparent);
+    }
+  }
+  @media (max-aspect-ratio: 95/100), (max-width: 999px) { .stage.inline, .stage:not(.inline) { touch-action: pan-y; -webkit-user-select: none; user-select: none; } }
+  @media (max-aspect-ratio: 95/100) { .stage:not(.inline) { pointer-events: auto; } }
+  @media (max-width: 999px) { .stage.inline { pointer-events: auto; } }
+</style>

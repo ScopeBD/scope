@@ -1,0 +1,10 @@
+---
+interface Props { title?: string; body?: string }
+const { title = 'Have something to build?', body = 'Send the rough version. We reply with useful questions.' } = Astro.props;
+---
+
+<section class="closing wrap" aria-labelledby="closing-title" data-closing data-window>
+  <h2 id="closing-title" data-rise>{title}</h2>
+  <p class="dim" data-follow>{body}</p>
+  <div data-follow><a class="button" href="/contact" data-lean>Start a project</a></div>
+</section>

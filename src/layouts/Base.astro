@@ -1,0 +1,125 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import displayFontUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import '../styles/story.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ToTop from '../components/ToTop.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Omit footer on full-screen error pages. */
+  showFooter?: boolean;
+  /** Canonical path matching sitemap output (e.g. '/', '/services.html'). */
+  canonicalPath?: string;
+  /** Robots directive override (e.g. 'noindex, follow' for 404). */
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  showFooter = true,
+  canonicalPath,
+  robots = 'index, follow',
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://scopebd.tech';
+const computedPath = canonicalPath ?? (() => {
+  const p = Astro.url.pathname;
+  if (p === '/' || p === '/index.html') return '/';
+  return p.endsWith('.html') ? p : `${p.replace(/\/$/, '')}.html`;
+})();
+const canonical = `${site}${computedPath}`;
+const ogImage = `${site}/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#organization`,
+      name: 'SCOPE',
+      url: `${site}/`,
+      email: 'support@scopebd.tech',
+      logo: `${site}/apple-touch-icon.png`,
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'BD',
+      },
+      description:
+        'Independent technology studio in Bangladesh building websites, automation, apps and internal systems, with security and penetration testing.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      name: 'SCOPE',
+      url: `${site}/`,
+      publisher: { '@id': `${site}/#organization` },
+      inLanguage: 'en',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0d0e10" />
+
+    <link
+      rel="preload"
+      href={displayFontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCOPE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCOPE: technology, shaped around the work." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    {showFooter && <Footer />}
+    <ToTop />
+    <script>
+      import { initApp } from '../scripts/app';
+      import { initStory } from '../scripts/story';
+      initApp();
+      initStory();
+    </script>
+  </body>
+</html>

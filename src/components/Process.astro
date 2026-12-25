@@ -1,0 +1,84 @@
+---
+/** Nine squares go from rough to finished as the line reaches each step. */
+const steps = [
+  { title: 'Understand', body: 'We map the need, the people and the smallest version worth shipping.' },
+  { title: 'Shape', body: 'You get a clear plan, an interface and a technical direction.' },
+  { title: 'Build', body: 'Short loops with a working version you can open at any time.' },
+  { title: 'Launch', body: "We test it, refine it and put it in people's hands." },
+];
+const S = 26;
+const grid = (gap: number, i: number) => ({
+  x: ((i % 3) - 1) * (S + gap), y: (Math.floor(i / 3) - 1) * (S + gap), r: 0,
+});
+const rough = [
+  [-52, -34, -24], [-8, -52, 14], [44, -30, 38], [-30, -2, 8], [14, -8, -32],
+  [54, 14, 12], [-54, 36, 42], [-6, 44, -12], [36, 50, 22],
+];
+const place = (step: number, i: number) => {
+  if (step === 0) return { x: rough[i][0], y: rough[i][1], r: rough[i][2] };
+  if (step === 1) return grid(18, i);
+  if (step === 2) return i === 2 ? { x: 62, y: -56, r: 16 } : grid(5, i);
+  return grid(0.6, i);
+};
+---
+
+<section class="process" aria-labelledby="process-title" data-process>
+  <div class="wrap">
+    <h2 id="process-title">How a project runs</h2>
+    <div class="track">
+      <div class="line" aria-hidden="true"><span data-line></span></div>
+      <ol>
+        {steps.map((step, s) => (
+          <li data-step style={`--i:${s}`}>
+            <svg class="glyph" viewBox="-90 -90 180 180" aria-hidden="true">
+              {Array.from({ length: 9 }, (_, i) => {
+                const { x, y, r } = place(s, i);
+                return (
+                  <g transform={`translate(${x} ${y}) rotate(${r})`}>
+                    <rect
+                      data-square
+                      class:list={[s === 1 && 'outline', s === 3 && i === 2 && 'spark']}
+                      x={-S / 2} y={-S / 2} width={S} height={S} rx={s === 3 ? 1 : 3}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+            <h3>{step.title}</h3>
+            <p class="dim">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { position: relative; background: var(--ground); padding-block: clamp(72px, 8vw, 120px); }
+  .track { position: relative; margin-top: clamp(40px, 5vw, 72px); }
+  .line { position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); }
+  .line span { display: block; height: 100%; background: var(--spark); transform-origin: 0 0; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px clamp(24px, 3vw, 56px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  li { padding-top: 40px; }
+  .glyph { width: 168px; margin: 0 0 28px -26px; overflow: visible; }
+  rect { fill: #d9d7d1; transform-box: fill-box; transform-origin: center; }
+  .outline { fill: none; stroke: #d9d7d1; stroke-width: 1.5; }
+  .spark { fill: var(--spark); }
+  li h3 { font-size: 1.5rem; }
+  li p { margin-top: 8px; max-width: 32ch; }
+
+  @media (max-width: 759px) {
+    /* A deck: each step slides over the last and leaves its title showing */
+    .track { margin-top: 28px; }
+    .line { display: none; }
+    ol { grid-template-columns: 1fr; gap: 20px; }
+    li {
+      position: sticky; top: calc(76px + var(--i) * 54px); display: grid; align-content: start;
+      /* Bottoms line up once stacked, so the deck leaves as one */
+      height: calc(284px + (3 - var(--i)) * 54px); padding: 14px 20px 0; overflow: hidden;
+      border-radius: 16px; background: #1d1f22; box-shadow: inset 0 1px 0 #3a3c41, 0 -10px 24px #0d0e10b3;
+    }
+    li p { order: 1; max-width: 30ch; font-size: 1.1875rem; line-height: 1.4; }
+    .glyph { order: 2; width: calc(184px + (3 - var(--i)) * 34px); max-width: 100%; margin: 4px auto 0; }
+  }
+</style>

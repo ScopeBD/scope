@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const current = (path: string) => (here === path ? 'page' : undefined);
+const menu = [['/', 'Home'], ['/services', 'Services'], ['/about', 'About'], ['/contact', 'Start a project']];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="SCOPE home"><Logo /></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/services" aria-current={current('/services')}>Services</a>
+      <a class="nav-link" href="/about" aria-current={current('/about')}>About</a>
+      <a class="button small" href="/contact" aria-current={current('/contact')} data-lean>Start a project</a>
+    </nav>
+    <button class="toggle" type="button" data-menu-open aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </div>
+</header>
+
+<dialog id="site-menu" class="menu" data-menu-dialog aria-label="Site navigation">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="SCOPE home"><Logo /></a>
+    <button class="toggle" type="button" data-menu-close>Close</button>
+  </div>
+  <nav class="wrap menu-links" aria-label="Mobile">
+    {menu.map(([href, label]) => <a href={href} aria-current={current(href)} data-menu-item>{label}</a>)}
+  </nav>
+  <div class="wrap menu-foot" data-menu-item>
+    <a href="mailto:support@scopebd.tech">support@scopebd.tech</a>
+    <span class="dim">Independent studio, Bangladesh</span>
+  </div>
+</dialog>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 20; }
+  .site-header::before {
+    content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
+    background: linear-gradient(var(--ground) 45%, transparent);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand { display: flex; align-items: center; width: 104px; min-height: 44px; }
+  .nav { display: none; align-items: center; gap: 32px; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; text-decoration: none; color: var(--dim); transition: color 0.2s; }
+  .nav-link:hover, .nav-link[aria-current] { color: var(--text); }
+  .nav-link[aria-current] { box-shadow: inset 0 -2px 0 var(--spark); }
+  .small { min-height: 44px; padding-inline: 18px; }
+  .toggle { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-weight: 500; cursor: pointer; }
+
+  .menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--text); }
+  .menu::backdrop { background: var(--ground); }
+  .menu-foot { position: absolute; bottom: 28px; display: grid; gap: 2px; }
+  .menu-foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.25rem; font-weight: 500; text-decoration: none; }
+  @media (max-height: 560px) { .menu-foot { display: none; } }
+  .menu-links { display: grid; gap: 8px; padding-top: 12vh; }
+  .menu-links a { padding-block: 8px; width: fit-content; font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; color: var(--dim); }
+  .menu-links a:hover { color: var(--text); }
+  @media (max-width: 759px) { .menu-links { gap: 4px; padding-top: 7vh; } .menu-links a { width: auto; padding-block: 14px; font-size: 2.5rem; color: var(--text); border-bottom: 1px solid var(--line); } }
+  .menu-links a[aria-current] { color: var(--spark); }
+
+  @media (min-width: 760px) {
+    .nav { display: flex; }
+    .site-header .toggle { display: none; }
+  }
+</style>

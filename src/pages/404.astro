@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+---
+
+<Base title="Page not found | SCOPE" description="That page does not exist." canonicalPath="/404.html" robots="noindex, follow">
+  <Stage story={['loose', 'lost']} mode="load" />
+  <section class="opening wrap" data-opening data-window>
+    <div class="opening-copy">
+      <h1 data-rise>Nothing built here.</h1>
+      <p data-follow>That page does not exist, or it has moved.</p>
+      <div class="actions" data-follow>
+        <a class="button" href="/" data-lean>Back to the start</a>
+        <a class="link" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>

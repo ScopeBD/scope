@@ -1,0 +1,8 @@
+---
+interface Props { stops: { id: string; name: string }[]; label: string }
+const { stops, label } = Astro.props;
+---
+
+<nav class="rail" aria-label={label} data-rail>
+  {stops.map((s) => <a href={`#${s.id}`} data-stop><span>{s.name}</span></a>)}
+</nav>

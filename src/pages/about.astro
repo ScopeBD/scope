@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Closing from '../components/Closing.astro';
+
+const principles = [
+  { id: 'requirements', title: 'Requirements before recipes', body: 'We ask what needs to be true before we pick tools. The outline comes first, and everything has to fit inside it.' },
+  { id: 'together', title: 'Design and code belong together', body: 'The people shaping the interface are the people building it, so nothing gets lost in a handover.' },
+  { id: 'simple', title: 'Simple takes work', body: 'We keep cutting until the thing is easy to use and easy to maintain.' },
+];
+---
+
+<Base
+  title="About | SCOPE"
+  description="SCOPE is an independent technology studio based in Bangladesh. We build websites, automation, apps and systems around the requirement in front of us."
+  canonicalPath="/about.html"
+>
+  <Stage story={['home', 'outline', 'halves', 'solid', 'calm']} />
+
+  <section class="opening wrap" data-opening data-window>
+    <div class="opening-copy">
+      <h1 data-rise>Technology with a reason.</h1>
+      <p data-follow>SCOPE is an independent technology studio based in Bangladesh. We build websites, automation, apps and systems around the requirement in front of us.</p>
+    </div>
+  </section>
+
+  <div data-window>
+    {principles.map((p) => (
+      <section class="chapter" id={p.id} aria-labelledby={`${p.id}-title`} data-chapter>
+        <div class="wrap pane">
+          <div class="copy">
+            <h2 id={`${p.id}-title`} data-rise>{p.title}</h2>
+            <p class="lead" data-follow>{p.body}</p>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <Closing title="Tell us what it needs to do." />
+</Base>

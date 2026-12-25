@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkedWith from '../components/WorkedWith.astro';
+import Builds from '../components/Builds.astro';
+import Process from '../components/Process.astro';
+import Stage from '../components/Stage.astro';
+import Closing from '../components/Closing.astro';
+
+const runs = [
+  { id: 'shop', name: 'Shop', shape: 'shop', answer: 'An online store that takes orders day and night, and a chatbot for the usual questions.' },
+  { id: 'restaurant', name: 'Restaurant', shape: 'burger', answer: 'A menu people order from, table booking without phone calls, and orders sent to the kitchen.' },
+  { id: 'clinic', name: 'Clinic', shape: 'heart', answer: 'Appointments patients book themselves, records in one place, and reminders before each visit.' },
+  { id: 'delivery', name: 'Delivery', shape: 'truck', answer: 'Live tracking for customers, an app for your drivers, and invoices that write themselves.' },
+];
+---
+
+<Base
+  title="SCOPE: Independent technology studio in Bangladesh"
+  description="SCOPE is an independent studio in Bangladesh. We design and build websites, automation, apps and internal systems, and test their security."
+  canonicalPath="/"
+>
+  <Stage story={['shop', 'calm']} />
+
+  <section class="opening wrap" data-opening data-window>
+    <div class="opening-copy" data-builder>
+      <h1 data-rise>What do you run?<br /> We build what it needs.</h1>
+      <p class="intro" data-follow>SCOPE is an independent studio in Bangladesh. We make websites, apps, automation and internal systems, and test how secure they are.</p>
+      <fieldset data-follow>
+        <legend class="sr-only">What do you run?</legend>
+        {runs.map((r, n) => (
+          <label><input type="radio" name="run" value={r.id} data-shape={r.shape} checked={n === 0} autocomplete="off" /><span>{r.name}</span></label>
+        ))}
+      </fieldset>
+      <div class="answers" data-answers data-follow>
+        {runs.map((r, n) => <p data-answer={r.id} data-on={n === 0 ? '' : undefined}>{r.answer}</p>)}
+      </div>
+      <div class="actions" data-follow>
+        <a class="button" href="/contact?for=shop" data-go data-lean>Start a project</a>
+        <a class="link" href="#build">See what we do</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="solid">
+    <WorkedWith />
+    <Builds />
+    <Process />
+  </div>
+
+  <Closing />
+</Base>
+
+<style>
+  .opening-copy { max-width: min(560px, 38vw); }
+  h1 { font-size: clamp(2.125rem, 3.35vw, 3.375rem); text-wrap: nowrap; }
+  .intro { color: var(--dim); }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; border: 0; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; opacity: 0; }
+  label span {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px;
+    border-radius: var(--radius); background: #202226; box-shadow: inset 0 1px 0 #3a3c41, 0 4px 0 #08090a; font-weight: 500;
+    transition: background-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+  label:hover span { background: #2c2f34; }
+  input:checked + span { background: var(--text); color: var(--ground); transform: translateY(3px); box-shadow: 0 1px 0 #08090a; }
+  input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 4px; }
+  /* Every answer keeps its place, so nothing jumps when the choice changes */
+  .answers { display: grid; min-height: 0; }
+  .answers p { grid-area: 1 / 1; visibility: hidden; }
+  .answers p[data-on] { visibility: visible; }
+
+  @media (max-aspect-ratio: 95/100) {
+    .opening-copy { max-width: 34rem; }
+    .opening-copy { gap: 13px; }
+    .intro { display: none; }
+    h1 { font-size: clamp(1.75rem, 8.5vw, 3.25rem); }
+    fieldset { flex-wrap: nowrap; gap: 6px; margin: 2px 0; }
+    label { flex: 1 1 auto; }
+    label span { width: 100%; min-height: 46px; padding: 0 8px; font-size: clamp(0.9375rem, 4.1vw, 1.125rem); }
+    .answers p { font-size: 1.125rem; line-height: 1.4; }
+  }
+</style>
