@@ -45,6 +45,4 @@ Messages go through [FormSubmit](https://formsubmit.co) to support@scopebd.tech.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys `dist/` on pushes to `main` using official GitHub Pages actions.
-
-The repository's GitHub Pages source must be **GitHub Actions** (Settings > Pages).
+Deployed automatically via Coolify (`https://coolify.scopebd.tech`) to `https://scopebd.tech` on pushes to `main` (via GitHub webhook).

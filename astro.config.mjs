@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://scopebd.tech',
-  // Emits services.html, about.html, contact.html, work.html so existing indexed URLs keep working on GitHub Pages.
+  // Emits services.html, about.html, contact.html, work.html so existing indexed URLs keep working.
   build: { format: 'file' },
   redirects: {
     '/work': '/',
